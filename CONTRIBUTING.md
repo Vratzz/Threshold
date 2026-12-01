@@ -5,7 +5,9 @@ Thanks for wanting to help. Threshold is small on purpose, so the best contribut
 ## Good first contributions
 - **A new fact** for a reason in `src/content.js`. It must come from published research: add the citation to `docs/research-sources.md`, and keep the fact readable in about five seconds.
 - **A new mini-activity** in `src/app.js` (`activities`). It should take 15 seconds or less, need no account, and save nothing.
-- **A new pixel flower** in `src/pixels.js`: add a grid and palette to `FLOWERS` and it rotates into the garden automatically.
+- **A new companion** in `src/art.js`: add two colour variants to `COMPANIONS` (and a drawing in `SPECIES` if it needs ears, a tail or markings). Original characters only, no copyrighted ones.
+- **A new reward** in `src/art.js`: add a function to `REWARDS[set]` that returns SVG in a 64×64 box, and it rotates into that collection automatically.
+- **A new badge** in `src/content.js` (`badges`) with its test in `src/app.js` (`BADGE_TESTS`). Badges should reward variety and kindness to yourself, never punish.
 - Accessibility fixes, and translations of the copy.
 
 ## Guidelines

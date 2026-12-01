@@ -1,12 +1,12 @@
 // Threshold service worker: caches the app shell so it opens instantly and works offline.
 // Bump CACHE when you change any shell file so returning users get the update.
-const CACHE = 'threshold-v4';
+const CACHE = 'threshold-v5';
 const SHELL = [
   './',
   'index.html',
   'manifest.webmanifest',
   'src/styles.css',
-  'src/pixels.js',
+  'src/art.js',
   'src/content.js',
   'src/app.js',
   'assets/icons/favicon.svg',

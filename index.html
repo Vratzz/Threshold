@@ -23,6 +23,8 @@
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-collection" viewBox="0 0 24 24"><path d="M12 20v-7m0 0c0-3.5 2.5-6 6-6 0 3.5-2.5 6-6 6Zm0 0c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6ZM7 20h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4m8-4h3a3 3 0 0 1-3 4m-4 3v4m-4 3h8m-6-3h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   </svg>
@@ -34,7 +36,7 @@
       <button class="icon-btn" data-go="door" aria-label="Home"><svg><use href="#i-home"/></svg></button>
       <span class="wordmark">Threshold</span>
       <div class="topbar-right">
-        <button class="icon-btn" data-go="garden" aria-label="Your collection"><svg><use href="#i-collection"/></svg></button>
+        <button class="icon-btn" data-go="garden" aria-label="Your progress"><svg><use href="#i-trophy"/></svg></button>
         <button class="icon-btn" data-go="settings" aria-label="Settings"><svg><use href="#i-settings"/></svg></button>
       </div>
     </header>
@@ -42,7 +44,7 @@
     <!-- 0. Onboarding -->
     <section class="screen" id="screen-onboarding" hidden>
       <div class="hero-well">
-        <div class="bunnies bunnies--small" data-bunnies></div>
+        <div class="pals pals--small" data-pals></div>
       </div>
       <div class="heading-group">
         <p class="eyebrow">Welcome</p>
@@ -61,9 +63,14 @@
           </div>
         </fieldset>
         <fieldset class="field">
+          <legend class="field-label">Pick your companions</legend>
+          <p class="field-hint">They wait with you at the door. Swipe for more.</p>
+          <div class="picker" data-companion-picker></div>
+        </fieldset>
+        <fieldset class="field">
           <legend class="field-label">What would you like to collect?</legend>
           <p class="field-hint">Each time you choose something else, you earn one.</p>
-          <div class="reward-picker" data-reward-picker></div>
+          <div class="picker" data-reward-picker></div>
         </fieldset>
         <button class="btn btn--primary" type="submit">Let's begin</button>
       </form>
@@ -72,8 +79,17 @@
 
     <!-- 1. The door: bunnies + reason picker -->
     <section class="screen" id="screen-door" hidden>
+      <button class="hud" data-go="garden" aria-label="Your level and today's quest. Open your progress">
+        <span class="level-disc" id="hud-level">1</span>
+        <span class="hud-main">
+          <span class="hud-title" id="hud-title">Newcomer</span>
+          <span class="xp-bar"><span class="xp-fill" id="hud-fill"></span></span>
+          <span class="hud-xp" id="hud-xp">0 / 50 XP</span>
+        </span>
+        <span class="quest" id="hud-quest" title="Today's quest"></span>
+      </button>
       <div class="hero-well">
-        <div class="bunnies" data-bunnies></div>
+        <div class="pals" data-pals></div>
       </div>
       <div class="heading-group">
         <h1 class="display" id="door-title">You're at the door</h1>
@@ -109,21 +125,40 @@
 
     <!-- 4. Outcome -->
     <section class="screen screen--center" id="screen-outcome" hidden>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <div class="levelup" id="levelup" hidden></div>
       <div class="outcome-art" id="outcome-art"></div>
       <h1 class="display" id="outcome-title"></h1>
       <p class="lede" id="outcome-body"></p>
+      <div class="card xp-card" id="xp-card">
+        <ul class="xp-gains" id="xp-gains"></ul>
+        <div class="xp-card-bar">
+          <span class="level-disc level-disc--sm" id="xp-level">1</span>
+          <span class="xp-bar xp-bar--lg"><span class="xp-fill" id="xp-fill"></span></span>
+        </div>
+        <p class="fine-print" id="xp-next"></p>
+      </div>
+      <div class="new-badges" id="new-badges"></div>
       <div class="stack stack--tight">
         <a class="btn btn--primary" id="outcome-primary" href="#"></a>
         <button class="btn btn--ghost" data-go="garden" id="outcome-secondary">See my collection</button>
       </div>
     </section>
 
-    <!-- 5. Collection (garden, sky, gem jar or pantry) -->
+    <!-- 5. Progress: level, badges and collections -->
     <section class="screen" id="screen-garden" hidden>
-      <h1 class="display" id="collection-title">Your garden</h1>
+      <h1 class="display">Your progress</h1>
+      <div class="card level-card" id="level-card"></div>
       <div class="stats" id="garden-stats"></div>
-      <div id="collections" class="stack"></div>
-      <p class="fine-print" id="garden-empty" hidden></p>
+      <section class="stack stack--tight">
+        <h2 class="section-title">Badges <span id="badge-count"></span></h2>
+        <div class="badges" id="badges"></div>
+      </section>
+      <section class="stack stack--tight">
+        <h2 class="section-title">Collections</h2>
+        <div id="collections" class="stack"></div>
+        <p class="fine-print" id="garden-empty" hidden></p>
+      </section>
     </section>
 
     <!-- 6. Settings -->
@@ -145,9 +180,21 @@
         </div>
 
         <fieldset class="field card">
+          <legend class="field-label">Companions</legend>
+          <p class="field-hint">Who waits with you at the door.</p>
+          <div class="picker" data-companion-picker></div>
+        </fieldset>
+
+        <fieldset class="field card">
+          <legend class="field-label">Outfit</legend>
+          <p class="field-hint">New outfits unlock as you level up.</p>
+          <div class="picker" data-outfit-picker></div>
+        </fieldset>
+
+        <fieldset class="field card">
           <legend class="field-label">Reward</legend>
           <p class="field-hint">What you collect when you choose something else. Switching keeps everything you've already earned.</p>
-          <div class="reward-picker" data-reward-picker></div>
+          <div class="picker" data-reward-picker></div>
         </fieldset>
 
         <fieldset class="field card">
@@ -170,7 +217,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   </main>
 
-  <script src="src/pixels.js"></script>
+  <script src="src/art.js"></script>
   <script src="src/content.js"></script>
   <script src="src/app.js"></script>
 </body>

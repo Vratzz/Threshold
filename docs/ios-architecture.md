@@ -30,7 +30,7 @@ All four targets share one App Group (`group.<bundle-id>.threshold`) so they can
                                          │
                        tap notification  ▼
                               Threshold opens on the door screen
-                              (bunnies → reason → breathe → moment)
+                              (companions → reason → breathe → moment)
                                          │
                  ┌───────────────────────┴───────────────────────┐
         "I'll do this instead"                         "Still want to open"

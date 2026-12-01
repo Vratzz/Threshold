@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="assets/icons/icon-192.png" width="88" alt="Threshold app icon: a pixel bunny in an electric-blue doorway on near-black" />
+<img src="assets/icons/icon-192.png" width="88" alt="Threshold app icon: a bunny standing in a glowing blue doorway" />
 
 # Threshold
 
 **A pause before the scroll.**
-Open Threshold instead of Instagram, name what's pulling you in, try something tiny, and collect a small reward (flowers, stars, gems or bunny snacks) each time you choose something else.
+Open Threshold instead of Instagram, name what's pulling you in, try something tiny, and collect a small reward each time you choose something else. Pick your companions, earn XP, level up, finish a daily quest and unlock badges and outfits along the way.
 
 [**Try the live demo →**](https://Vratzz.github.io/Threshold/) &nbsp;·&nbsp; [Case study](#case-study) &nbsp;·&nbsp; [Run it locally](#run-it-locally)
 
-<img src="docs/screenshots/hero.png" alt="Five Threshold screens in a soft, neumorphic near-black UI with an electric-blue accent: the door with two pixel bunnies and reason chips, a breathing pause, a fact and a reaction game, a sparkle appearing in the night sky, and a garden of pixel flowers" />
+<img src="docs/screenshots/hero.png" alt="Five Threshold screens in a soft, near-black UI with an electric-blue accent: the door with a level bar, daily quest and two fox companions; a fact and a reaction game with an XP bonus; a level-up with confetti after a turtle joins the aquarium; the progress screen with badges; and settings with companion and outfit pickers" />
 
 </div>
 
@@ -37,6 +37,7 @@ Mindless opening of an app is a habit loop: **cue → routine → reward.** The 
 | **Name the pull** | Five reason chips (*Bored, Lonely, Avoiding something, Comparing myself, Just habit*), worded the way you'd say them to a friend, not clinical labels. |
 | **Under 30 seconds** | The breathing pause can be skipped, and every activity takes 15 seconds or less. If the pause takes longer than scrolling, people stop using it. |
 | **Reward the choice, not the abstinence** | You earn a reward when you pick the alternative. Opening the app anyway isn't punished. The pause still counts. |
+| **Game it, gently** | XP, levels, a daily quest and badges make the pause feel like progress. Nothing is ever taken away, and pausing before you open the app still earns XP. |
 | **Let people pick their reward** | Not everyone is motivated by flowers. You choose what you collect, and can switch any time without losing anything. |
 | **Low stimulation** | Soft, tactile surfaces in near-black and grey, a single blue accent, and slow motion. It's meant to feel like the opposite of a feed. |
 | **Private by default** | No accounts and no analytics. Everything lives in `localStorage` on your device. |
@@ -44,10 +45,11 @@ Mindless opening of an app is a habit loop: **cue → routine → reward.** The 
 ### The flow
 
 ```
- Onboarding ──► The door ──► Breathe ──► A moment ──► Outcome ──► Collection
- (name,         (2 bunnies    (2 cycles,  (1 fact +    reward ✨   (rewards,
-  target,        + reasons)    skippable)  1 activity)  or no-shame  pauses,
-  reward)                                               exit         streak)
+ Onboarding ──► The door ──► Breathe ──► A moment ──► Outcome ──► Progress
+ (name,         (level, quest, (2 cycles,  (1 fact +    reward ✨    (level,
+  target,        companions,    skippable)  1 activity,  + XP, or    badges,
+  companions,    reasons)                   +5 XP bonus) no-shame    collections)
+  reward)                                                exit)
 ```
 
 **Reason → fact + activity pairing.** Each reason gets 2–3 short, research-backed facts ([sources](docs/research-sources.md)) and one activity that answers *that specific* need:
@@ -62,9 +64,18 @@ Mindless opening of an app is a habit loop: **cue → routine → reward.** The 
 
 ### Key design decisions
 
-**Bunnies, not a human avatar.** An early version used a person as the guide, and it felt like being watched or judged. Two pixel bunnies that hop onto the screen feel like company instead. They take the sternness out of a "stop and think" moment.
+**Companions, not a human avatar.** An early version used a person as the guide, and it felt like being watched or judged. Two small companions that hop onto the screen feel like company instead. They take the sternness out of a "stop and think" moment. You choose who waits with you: bunnies, cats, foxes, pandas, owls, puppies, dragons, or the Pause Patrol, a pair of original superheroes with a pause symbol on their chests. They cheer when you choose something else.
 
-**A collection instead of a streak counter.** Streaks punish one bad day. A collection only grows. Each reward set rotates through three sprites, so it looks varied as it fills.
+**A game that only adds.** Each choice earns XP: 10 for choosing something else, 3 for pausing and opening the app anyway, 5 more for finishing the activity, and 20 for the daily quest (choose something else 3 times in a day). XP fills levels with friendly titles, from *Newcomer* to *Threshold Hero*, and levels unlock outfits for your companions: a scarf, a party hat, a flower crown, a crown and a star halo. Fourteen badges reward variety, not just volume: naming all five reasons, a fast tap-game time, a night-time win. Nothing is ever lost. XP, levels and badges are all worked out from your history, so they can't drift out of sync or be taken away.
+
+| XP | For |
+|---|---|
+| +10 | Choosing something else |
+| +3 | Pausing, then opening the app anyway (the pause still counts) |
+| +5 | Finishing the activity |
+| +20 | The daily quest: 3 wins in a day |
+
+**A collection instead of a streak counter.** Streaks punish one bad day. A collection only grows. Each reward set rotates through three items, so it looks varied as it fills.
 
 **You choose the reward.** During onboarding (and any time in Settings) you pick what you collect:
 
@@ -73,15 +84,19 @@ Mindless opening of an app is a habit loop: **cue → routine → reward.** The 
 | Flower garden | Tulip, daisy, rose | A garden bed |
 | Night sky | Star, moon, sparkle | A dark sky |
 | Gem jar | Amethyst, emerald, topaz | A jar |
-| Bunny snacks | Carrot, strawberry, clover | The bunnies' pantry |
+| Snack pantry | Carrot, strawberry, clover | Your companions' pantry |
+| Aquarium | Fish, jellyfish, turtle | A fish tank |
+| Bakery | Cupcake, donut, macaron | A bakery shelf |
+| Bug meadow | Butterfly, ladybug, bee | A meadow |
+| Space station | Planet, rocket, UFO | A galaxy |
 
 Switching keeps everything you've earned. Each set gets its own themed bed on the collection screen, with your current choice first.
 
-<img src="docs/screenshots/08-rewards.png" width="320" alt="The reward picker: four tiles for Flower garden, Night sky, Gem jar and Bunny snacks, with Night sky selected" />
+<img src="docs/screenshots/08-companions-outfits.png" width="320" alt="Settings: swipeable companion tiles with Foxes selected, and outfit tiles showing a fox with nothing on and with a cosy scarf" />
 
 **Soft UI, used with restraint.** The palette borrows from Framer's site: near-black, white, cool greys and one electric blue that glows only on the thing that matters (the main button, the breathing orb, the current selection). Pure black can't hold a soft shadow, so the base is a very dark charcoal. The interface is carved from that one material: cards and buttons are raised with paired light and dark shadows, and inputs, wells and selected states are pressed in. Neumorphism is known for weak contrast, so state never relies on shadow alone: selected chips also turn blue with a glowing dot, the selected reward gets a blue ring and a check, and every text colour still meets WCAG AA.
 
-**Pixel art drawn in code.** The bunnies and every reward are character grids rendered to SVG (`src/pixels.js`). They stay crisp at any size, add no image weight, and anyone can edit them in a text editor.
+**Smooth vector art drawn in code.** Every companion, outfit and reward is SVG built in `src/art.js`, with soft gradients and a sticker-style outline. The companions share one chunky, rounded body, so every species can wear every outfit. It stays sharp at any size, adds no image weight, and a new animal is just a colour palette and a few shapes. Earlier versions used pixel art. Smooth shapes felt calmer and read better at small sizes.
 
 ### The constraint that shaped the roadmap
 A web app **can't intercept a tap on another app's icon** on iOS. The PWA works when you swap your Instagram icon for Threshold on your home screen, but that relies on willpower at the moment of the urge.
@@ -92,6 +107,7 @@ The same constraint applies to reminders. A web page can't wake itself on iOS, s
 
 ### What I'd do next
 - Ship the native iOS shield (in progress, see the architecture doc)
+- Seasonal quests and more companions
 - A weekly reflection: *"Most of your pauses were 'Just habit' after 11 pm"*, shown as insight, not judgement
 - Run a 2-week diary study with 5–8 people to test whether naming the reason actually changes the outcome
 
@@ -109,9 +125,34 @@ python3 -m http.server 8000   # or: npx serve
 
 Open <http://localhost:8000>. The service worker needs `http://` or `https://`, so opening the file directly won't register it, but the app still runs.
 
-**Install it on your phone:** open the live demo in Safari → Share → *Add to Home Screen*. Put it where your Instagram icon used to be.
+**Install it on your phone:** see [Install on your phone](#install-on-your-phone) below.
 
 **Run it as a real iPhone app (Xcode):** see [`docs/run-on-iphone.md`](docs/run-on-iphone.md). It wraps the web app in a small SwiftUI shell, so it installs from Xcode like any other app.
+
+## Install on your phone
+
+Threshold is a web app you install from the browser. It gets its own icon, opens full-screen and works offline. Your progress stays on your phone.
+
+**iPhone**
+1. Open **Safari** (it has to be Safari) and go to <https://vratzz.github.io/Threshold/>
+2. Tap the **Share** button (the square with an arrow, at the bottom of the screen)
+3. Scroll down and tap **Add to Home Screen**
+4. Tap **Add**. Threshold appears on your home screen with the doorway icon
+5. Open it from the home screen (not from Safari) and set it up
+
+**Android**
+1. Open **Chrome** and go to <https://vratzz.github.io/Threshold/>
+2. Tap the **⋮** menu (top right)
+3. Tap **Add to Home screen** or **Install app**, then **Install**
+
+**Make it appear when you open Instagram (iPhone, optional)**
+1. Open the **Shortcuts** app → **Automation** → **+**
+2. Choose **App**, pick **Instagram**, tick **Is Opened**, choose **Run Immediately** → **Next**
+3. Add the action **Open URLs** and enter `https://vratzz.github.io/Threshold/` → **Done**
+
+Now opening Instagram brings up Threshold first. Turn the automation off for a while if it gets in the way.
+
+**Updating:** when a new version is published, close Threshold completely and open it again (once or twice, while online).
 
 ## Project structure
 
@@ -122,10 +163,10 @@ threshold/
 ├── sw.js                   # Offline cache + notification taps
 ├── src/
 │   ├── styles.css          # Design tokens + components
-│   ├── app.js              # Flow, state, activities, rewards, reminders
-│   ├── content.js          # Reasons, facts, activities, reward sets ← edit copy here
-│   └── pixels.js           # Pixel-art bunnies & rewards as text grids
-├── assets/icons/           # App icons (generated from the bunny grid)
+│   ├── app.js              # Flow, state, activities, rewards, XP, badges, reminders
+│   ├── content.js          # Reasons, facts, reward sets, level titles, badges ← edit copy here
+│   └── art.js              # Vector companions, outfits and rewards
+├── assets/icons/           # App icons
 ├── ios/                    # SwiftUI shell for running it as an iPhone app
 └── docs/
     ├── ios-architecture.md # Native Screen Time version
@@ -152,7 +193,7 @@ Type: **Inter** throughout, set tight (−3.5% tracking) for headings, from Goog
 ## Accessibility
 - Every control is a real `<button>` or `<input>`, reachable by keyboard, with visible focus rings
 - Reason chips use `aria-pressed`, and timers and game results announce through `aria-live`
-- `prefers-reduced-motion` turns off the hops, blooms and breathing animation
+- `prefers-reduced-motion` turns off the hops, blooms, confetti and breathing animation
 - Text meets WCAG AA contrast on the dark background, and no state is shown by shadow alone
 
 ## Contributing
