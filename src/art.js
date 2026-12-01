@@ -67,8 +67,8 @@
     },
     hero: {
       name: 'Pause Patrol', plural: 'heroes', emoji: '🦸', blurb: 'Original superheroes',
-      a: { head: '#F2C7A5', hair: '#2B2433', body: '#2F6FEB', belly: '#2F6FEB', cape: '#E8434F', mask: '#1E2A5A', emblem: '#FFD23F', feet: '#E8434F' },
-      b: { head: '#A86E48', hair: '#1E1A1F', body: '#8E44D9', belly: '#8E44D9', cape: '#20B486', mask: '#3A1C5C', emblem: '#FFFFFF', feet: '#20B486' },
+      a: { head: '#F2C7A5', hair: '#2B2433', body: '#2F6FEB', belly: '#2F6FEB', cape: '#E8434F', mask: '#E8434F', emblem: '#FFD23F', feet: '#E8434F' },
+      b: { head: '#A86E48', hair: '#1E1A1F', body: '#8E44D9', belly: '#8E44D9', cape: '#20B486', mask: '#20B486', emblem: '#FFFFFF', feet: '#20B486' },
     },
     dragon: {
       name: 'Dragons', plural: 'dragons', emoji: '🐲',
@@ -136,7 +136,7 @@
     hero: (c) => ({
       back: `<path d="M38 86 Q22 112 28 127 L92 127 Q98 112 82 86 Z" fill="${c.cape}" ${st()}/>`,
       ears: '',
-      marks: `<path d="M27 60 Q25 26 60 25 Q95 26 93 60 Q87 41 73 38 Q66 46 55 40 Q40 42 27 60 Z" fill="${c.hair}" ${st()}/><path d="M29 59 Q60 51 91 59 L90 70 Q60 63 30 70 Z" fill="${c.mask}"/>`,
+      marks: `<path d="M28 52 Q27 25 60 25 Q93 25 92 52 Q86 37 73 35 Q66 42 55 37 Q40 38 28 52 Z" fill="${c.hair}" ${st()}/><path d="M29 59 Q60 51 91 59 L90 70 Q60 63 30 70 Z" fill="${c.mask}"/>`,
       face: `<ellipse cx="47" cy="63.5" rx="5.6" ry="4.3" fill="#fff"/><circle cx="48" cy="63.8" r="2.7" fill="${LINE}"/><circle cx="48.9" cy="62.7" r=".9" fill="#fff"/><ellipse cx="73" cy="63.5" rx="5.6" ry="4.3" fill="#fff"/><circle cx="72" cy="63.8" r="2.7" fill="${LINE}"/><circle cx="72.9" cy="62.7" r=".9" fill="#fff"/>`,
       bellyMarks: `<circle cx="60" cy="103" r="9.5" fill="${c.emblem}" ${st(2)}/><rect x="55.6" y="98" width="3" height="10" rx="1.2" fill="${c.body}"/><rect x="61.4" y="98" width="3" height="10" rx="1.2" fill="${c.body}"/>`,
       noNose: true,
@@ -393,5 +393,25 @@
 
   const rewardKinds = (set) => Object.keys(REWARDS[set] || REWARDS.garden);
 
-  window.Art = { companion, reward, rewardKinds, COMPANIONS, ACCESSORIES, REWARDS };
+  // ---------- Badge icons (line glyphs, drawn in currentColor) ----------
+  const BADGE_ICONS = {
+    'first-pause': 'M7 21V4h10v17M4 21h16M14 12.5h.01',
+    'first-win': 'M12 20v-8m0 0c0-3.5 2.5-6 6-6 0 3.5-2.5 6-6 6Zm0 0c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6Z',
+    'high-five': 'M6 12l6-4 6 4M6 17l6-4 6 4',
+    quest: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 4.4h.01',
+    'streak-3': 'M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4.5 3-6.5 1 2 2 3 3 3-1-3-1-5 0-7.5Z',
+    explorer: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm3.5 5.5-2 5-5 2 2-5Z',
+    reflexes: 'M13 3 5 14h6l-1 7 8-11h-6Z',
+    'night-owl': 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z',
+    'all-in': 'M4 9v6M7.5 6.5v11M16.5 6.5v11M20 9v6M7.5 12h9',
+    collector: 'M12 3l8 4.5v9L12 21l-8-4.5v-9ZM12 12l8-4.5M12 12v9M12 12 4 7.5',
+    'streak-7': 'M8 4h8v5a4 4 0 0 1-8 0ZM8 6H5a3 3 0 0 0 3 4m8-4h3a3 3 0 0 1-3 4m-4 3v4m-4 3h8',
+    quarter: 'M6.5 4h11L21 9l-9 11L3 9Zm-3.5 5h18M9.5 4 8 9l4 11 4-11-1.5-5',
+    'level-5': 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z',
+    century: 'M4 17 3 7l5 4 4-7 4 7 5-4-1 10ZM4 20.5h16',
+  };
+  const badgeIcon = (id) =>
+    `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${BADGE_ICONS[id] || BADGE_ICONS['level-5']}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  window.Art = { companion, reward, rewardKinds, badgeIcon, COMPANIONS, ACCESSORIES, REWARDS };
 })();

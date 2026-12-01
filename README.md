@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/icons/icon-192.png" width="88" alt="Threshold app icon: a bunny standing in a glowing blue doorway" />
+<img src="assets/icons/icon-192.png" width="88" alt="Threshold app icon: a bunny standing in a cut-corner doorway that glows from cyan to magenta" />
 
 # Threshold
 
@@ -9,7 +9,7 @@ Open Threshold instead of Instagram, name what's pulling you in, try something t
 
 [**Try the live demo →**](https://Vratzz.github.io/Threshold/) &nbsp;·&nbsp; [Case study](#case-study) &nbsp;·&nbsp; [Run it locally](#run-it-locally)
 
-<img src="docs/screenshots/hero.png" alt="Five Threshold screens in a soft, near-black UI with an electric-blue accent: the door with a level bar, daily quest and two fox companions; a fact and a reaction game with an XP bonus; a level-up with confetti after a turtle joins the aquarium; the progress screen with badges; and settings with companion and outfit pickers" />
+<img src="docs/screenshots/hero.png" alt="Five Threshold screens styled like a game menu on deep navy: the door with a level hexagon, XP meter, daily quest diamonds and two companions on glowing pads; a fact and a tap game with an XP bonus; a level-up as a turtle drops into a spinning hex frame; the progress screen with gold badges; and settings with companion and outfit pickers" />
 
 </div>
 
@@ -39,7 +39,7 @@ Mindless opening of an app is a habit loop: **cue → routine → reward.** The 
 | **Reward the choice, not the abstinence** | You earn a reward when you pick the alternative. Opening the app anyway isn't punished. The pause still counts. |
 | **Game it, gently** | XP, levels, a daily quest and badges make the pause feel like progress. Nothing is ever taken away, and pausing before you open the app still earns XP. |
 | **Let people pick their reward** | Not everyone is motivated by flowers. You choose what you collect, and can switch any time without losing anything. |
-| **Low stimulation** | Soft, tactile surfaces in near-black and grey, a single blue accent, and slow motion. It's meant to feel like the opposite of a feed. |
+| **Low stimulation, high clarity** | A game-menu look with one loud moment (the reward drop) and everything else quiet: thin frame lines, a single action colour, slow motion. It's meant to feel like the opposite of a feed. |
 | **Private by default** | No accounts and no analytics. Everything lives in `localStorage` on your device. |
 
 ### The flow
@@ -94,7 +94,7 @@ Switching keeps everything you've earned. Each set gets its own themed bed on th
 
 <img src="docs/screenshots/08-companions-outfits.png" width="320" alt="Settings: swipeable companion tiles with Foxes selected, and outfit tiles showing a fox with nothing on and with a cosy scarf" />
 
-**Soft UI, used with restraint.** The palette borrows from Framer's site: near-black, white, cool greys and one electric blue that glows only on the thing that matters (the main button, the breathing orb, the current selection). Pure black can't hold a soft shadow, so the base is a very dark charcoal. The interface is carved from that one material: cards and buttons are raised with paired light and dark shadows, and inputs, wells and selected states are pressed in. Neumorphism is known for weak contrast, so state never relies on shadow alone: selected chips also turn blue with a glowing dot, the selected reward gets a blue ring and a check, and every text colour still meets WCAG AA.
+**A game HUD, built for a younger, tech-native audience.** Threshold is styled like a game menu so pausing feels like playing, not like being told off. Panels have cut corners drawn with thin frame lines instead of soft shadows. The level sits in a hexagon, XP fills a segmented meter, quest progress shows as diamonds, and faint scanlines run over the screen. Colour has jobs: cyan means "you can act here" (buttons, selection, focus), magenta means progress (XP and levels), and gold means achievement (quests and badges). The one loud moment is the reward: it drops into a spinning hex frame under a light beam, like loot in a game. Selected states never rely on colour alone: chips fill their diamond marker, tiles get a check, and focus shows as a ring drawn inside each shape (cut corners would clip an outside ring).
 
 **Smooth vector art drawn in code.** Every companion, outfit and reward is SVG built in `src/art.js`, with soft gradients and a sticker-style outline. The companions share one chunky, rounded body, so every species can wear every outfit. It stays sharp at any size, adds no image weight, and a new animal is just a colour palette and a few shapes. Earlier versions used pixel art. Smooth shapes felt calmer and read better at small sizes.
 
@@ -179,16 +179,17 @@ threshold/
 
 | Token | Hex | Use |
 |---|---|---|
-| `--base` | `#141416` | The material every surface is carved from |
-| `--blue` | `#0099FF` | Glow, focus, selection |
-| `--blue-text` | `#3DAEFF` | Blue used as text (7.6:1 on the base) |
-| `--blue-hi` → `--blue-lo` | `#0072E5` → `#005CC0` | Primary button (white text stays AA) |
-| `--white` | `#FFFFFF` | Headings and body |
-| `--muted` | `#A1A1AA` | Secondary text |
+| `--void` | `#070A1A` | Page background (deep navy) |
+| `--deck` / `--deck-2` | `#0E1430` / `#151D42` | Panels, hovered panels |
+| `--line` | `#26346B` | Frame lines |
+| `--cyan` | `#29F0FF` | Actions, selection, focus (14:1 with navy text on it) |
+| `--magenta` | `#FF3EC8` | XP and levels (`--magenta-text` `#FF7AD9` for text, 7.8:1) |
+| `--gold` | `#FFE14D` | Quests, badges, level-ups |
+| `--text` / `--muted` | `#EAF0FF` / `#8E9CCB` | Body and secondary text (6.7:1 or better) |
 
-Depth comes from four shadow tokens: `--raise-lg`, `--raise`, `--raise-sm` (raised surfaces) and `--inset` (pressed surfaces), all lit from the top-left.
+Shape: every panel is a cut-corner polygon. The element's background is the frame line and a `::before` layer is the fill, so one `--c` (corner size), `--frame` and `--fill` per component restyle it.
 
-Type: **Inter** throughout, set tight (−3.5% tracking) for headings, from Google Fonts.
+Type: **Chakra Petch** (angular, made for screens) for headings, numbers, buttons and HUD labels, and **Barlow** for body text, both from Google Fonts.
 
 ## Accessibility
 - Every control is a real `<button>` or `<input>`, reachable by keyboard, with visible focus rings

@@ -11,7 +11,7 @@
  */
 (function () {
   const { reasons, targets, rewards, levelTitles, badges } = window.ThresholdContent;
-  const { companion, reward, rewardKinds, COMPANIONS, ACCESSORIES } = window.Art;
+  const { companion, reward, rewardKinds, badgeIcon, COMPANIONS, ACCESSORIES } = window.Art;
 
   const STORAGE_KEY = 'threshold:v1';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -390,7 +390,7 @@
     reaction(el) {
       el.innerHTML = `
         <p class="eyebrow">Quick game · 10 seconds</p>
-        <h2 class="activity-title">Tap the moment it turns blue</h2>
+        <h2 class="activity-title">Tap the moment it lights up</h2>
         <button class="reaction-pad" data-state="idle" aria-live="polite">Tap to start</button>`;
       const pad = $('.reaction-pad', el);
       let t0 = 0;
@@ -561,7 +561,7 @@
     const prev = new Set(earnedBadges(before));
     const fresh = badges.filter((b) => earnedBadges(after).includes(b.id) && !prev.has(b.id));
     $('#new-badges').innerHTML = fresh
-      .map((b) => `<div class="badge-pop"><span class="medal">${b.icon}</span><span><strong>Badge unlocked</strong><br />${b.name}</span></div>`)
+      .map((b) => `<div class="badge-pop"><span class="medal">${badgeIcon(b.id)}</span><span><strong>Badge unlocked</strong><br />${b.name}</span></div>`)
       .join('');
 
     if (levelled || fresh.length || entry.outcome === 'instead') confetti(levelled ? 60 : 26);
@@ -571,7 +571,7 @@
     const box = $('#confetti');
     box.innerHTML = '';
     if (reduceMotion) return;
-    const colors = ['#0099FF', '#3DAEFF', '#FFD23F', '#F7A6C8', '#5BD08F', '#FFFFFF', '#B48CFF'];
+    const colors = ['#29F0FF', '#FF3EC8', '#FFE14D', '#FFFFFF', '#7FF8FF', '#FF9BE5'];
     for (let i = 0; i < count; i++) {
       const c = document.createElement('i');
       c.style.left = `${Math.random() * 100}%`;
@@ -580,7 +580,6 @@
       c.style.animationDuration = `${1.6 + Math.random() * 1.4}s`;
       c.style.setProperty('--drift', `${(Math.random() - 0.5) * 120}px`);
       c.style.setProperty('--spin', `${Math.random() * 720 - 360}deg`);
-      if (i % 3 === 0) c.style.borderRadius = '50%';
       box.appendChild(c);
     }
     clearTimeout(confetti._t);
@@ -621,7 +620,7 @@
     const entry = record('opened');
     go('outcome');
     const secs = Math.max(1, Math.round(entry.pausedMs / 1000));
-    $('#outcome-art').innerHTML = `<div class="hero-well hero-well--round"><div class="pals pals--small">${$('[data-pals]').innerHTML}</div></div>`;
+    $('#outcome-art').innerHTML = `<div class="hero-well hero-well--round"><div class="pals pals--small"><div class="pal pal--left">${companion(state.companion, 'a', outfit())}</div><div class="pal pal--right">${companion(state.companion, 'b', outfit())}</div></div></div>`;
     $('#outcome-secondary').textContent = 'See my progress';
     $('#outcome-title').textContent = 'That’s okay';
     $('#outcome-body').textContent = `You paused for ${secs} second${secs === 1 ? '' : 's'} and decided on purpose. That still counts. Go enjoy it.`;
@@ -694,7 +693,7 @@
       .map(
         (b) => `
         <div class="badge${got.has(b.id) ? ' is-earned' : ''}" title="${b.how}">
-          <span class="medal" aria-hidden="true">${got.has(b.id) ? b.icon : '<svg><use href="#i-lock"/></svg>'}</span>
+          <span class="medal" aria-hidden="true">${got.has(b.id) ? badgeIcon(b.id) : '<svg><use href="#i-lock"/></svg>'}</span>
           <span class="badge-name">${b.name}</span>
           <span class="badge-how">${got.has(b.id) ? 'Earned' : b.how}</span>
         </div>`
