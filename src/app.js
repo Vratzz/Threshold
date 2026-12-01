@@ -174,7 +174,8 @@
       session.cleanup = null;
     }
     $$('.screen').forEach((s) => (s.hidden = s.id !== `screen-${name}`));
-    $('#topbar').hidden = name === 'onboarding';
+    // Top-level sections get the tab bar; onboarding and the pause flow stay focused without it.
+    $('#topbar').hidden = !['door', 'garden', 'settings'].includes(name);
     $$('#topbar [data-go]').forEach((b) =>
       b.dataset.go === name ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')
     );
@@ -571,7 +572,7 @@
     const box = $('#confetti');
     box.innerHTML = '';
     if (reduceMotion) return;
-    const colors = ['#29F0FF', '#FF3EC8', '#FFE14D', '#FFFFFF', '#7FF8FF', '#FF9BE5'];
+    const colors = ['#0099FF', '#4DB8FF', '#FFFFFF', '#8B7BFF', '#FFD54A'];
     for (let i = 0; i < count; i++) {
       const c = document.createElement('i');
       c.style.left = `${Math.random() * 100}%`;

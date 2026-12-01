@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Threshold — pause before you scroll</title>
   <meta name="description" content="A tiny habit-interruption app. Open Threshold instead of Instagram, name why you're reaching for it, and collect a small reward every time you choose something else." />
-  <meta name="theme-color" content="#070A1A" />
+  <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Threshold" />
@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="src/styles.css" />
 </head>
 <body>
@@ -31,15 +31,6 @@
 
   <main class="app" id="app">
 
-    <!-- Top bar (hidden during onboarding) -->
-    <header class="topbar" id="topbar" hidden>
-      <button class="icon-btn" data-go="door" aria-label="Home"><svg><use href="#i-home"/></svg></button>
-      <span class="wordmark">Threshold</span>
-      <div class="topbar-right">
-        <button class="icon-btn" data-go="garden" aria-label="Your progress"><svg><use href="#i-trophy"/></svg></button>
-        <button class="icon-btn" data-go="settings" aria-label="Settings"><svg><use href="#i-settings"/></svg></button>
-      </div>
-    </header>
 
     <!-- 0. Onboarding -->
     <section class="screen" id="screen-onboarding" hidden>
@@ -215,6 +206,12 @@
     </section>
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <!-- Tab bar: the three top-level sections. Hidden during onboarding and the pause flow. -->
+    <nav class="tabbar" id="topbar" aria-label="Main" hidden>
+      <button class="tab" data-go="door"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Door</span></button>
+      <button class="tab" data-go="garden"><svg aria-hidden="true"><use href="#i-trophy"/></svg><span>Progress</span></button>
+      <button class="tab" data-go="settings"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></button>
+    </nav>
   </main>
 
   <script src="src/art.js"></script>

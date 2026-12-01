@@ -22,7 +22,7 @@ All four targets share one App Group (`group.<bundle-id>.threshold`) so they can
       │
       ▼
  ┌──────────────────────────┐
- │  Shield (navy + cyan) │   ShieldConfigurationExtension
+ │  Shield (black + blue) │   ShieldConfigurationExtension
  │  "Wait a second"          │
  │  [Let's pause first]      │──► ShieldActionExtension
  │  [Not now]                │      schedules a local notification
@@ -70,9 +70,9 @@ override func intervalDidEnd(for activity: DeviceActivityName) {
 ## Design-token mapping
 | Web | SwiftUI |
 |---|---|
-| `--void #070A1A` | `Color("Base")` |
-| `--cyan #29F0FF` | `Color("Accent")` |
-| Chakra Petch / Barlow | SF Pro (system font) until the fonts are bundled |
+| `--bg #000000` | `Color("Base")` |
+| `--blue #0099FF` | `Color("Accent")` |
+| Figtree / Inter | SF Pro (system font) until the fonts are bundled |
 
 ## Setup checklist (Xcode)
 1. New iOS App → `Threshold`
