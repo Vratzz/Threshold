@@ -9,7 +9,7 @@ Open Threshold instead of Instagram, name what's pulling you in, try something t
 
 [**Try the live demo →**](https://Vratzz.github.io/Threshold/) &nbsp;·&nbsp; [Case study](#case-study) &nbsp;·&nbsp; [Run it locally](#run-it-locally)
 
-<img src="docs/screenshots/hero.png" alt="Five Threshold screens on black with blue light: the door with a level badge, XP bar, daily quest dots and two companions in a glowing panel; a fact and a tap game with an XP bonus; a level-up as a turtle arrives in a ring of light; the progress screen with gold badges; and settings with companion and outfit pickers, above a floating tab bar" />
+<img src="docs/screenshots/hero.png" alt="Five Threshold screens on black with blue light: the door with a level badge, XP bar, daily quest dots and two companions in a glowing panel; a fact and a tap game with an XP bonus; a level-up as a turtle arrives in a ring of light; the progress screen with gold badges; and onboarding step 2, picking companions from a grid" />
 
 </div>
 
@@ -95,6 +95,8 @@ Switching keeps everything you've earned. Each set gets its own themed bed on th
 <img src="docs/screenshots/08-companions-outfits.png" width="320" alt="Settings: swipeable companion tiles with Foxes selected, and outfit tiles showing a fox with nothing on and with a cosy scarf" />
 
 **Futuristic, in the language of Framer.** The look borrows from Framer's site: true black, white headlines in a geometric face set tight, grey Inter body text, white pill buttons, and Framer blue used as light rather than paint. Your companions stand in a panel with a glowing blue edge, and a reward arrives inside a spinning ring of light. Colour has jobs: white is the main action, blue is selection and progress, and gold is achievement (quests and badges). It follows platform guidance too: a floating tab bar for the three top-level sections (Door, Progress, Settings) that hides during the pause so it stays focused, large left-aligned titles, 44-point minimum touch targets, iOS-style switches and segmented controls, and support for reduced motion and reduced transparency.
+
+**Fewer decisions per screen.** A heuristic review of the build found four things to fix. Onboarding was one long form with four questions and two sideways scrollers; it is now three short steps (you, your companions, your reward) with a progress bar, Back, and an inline error instead of a silent block. Settings had a Save button, yet some choices previewed before saving and others didn't; now every change applies and saves on the spot, like the iOS Settings app. The door's main button was disabled with no explanation; it now says what to do. On long onboarding steps, Back and Continue stay pinned in thumb reach.
 
 **Smooth vector art drawn in code.** Every companion, outfit and reward is SVG built in `src/art.js`, with soft gradients and a sticker-style outline. The companions share one chunky, rounded body, so every species can wear every outfit. It stays sharp at any size, adds no image weight, and a new animal is just a colour palette and a few shapes. Earlier versions used pixel art. Smooth shapes felt calmer and read better at small sizes.
 

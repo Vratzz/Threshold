@@ -403,7 +403,41 @@ svg { flex: none; }
 }
 .link-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-#btn-wait { margin-top: auto; }
+
+/* ---------- Onboarding: three short steps ---------- */
+.ob-progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ob-progress span { height: 4px; border-radius: var(--pill); background: var(--surface-3); transition: background .3s; }
+.ob-progress span.is-on { background: var(--text); }
+.ob-form { display: flex; flex-direction: column; flex: 1; }
+.ob-step { display: flex; flex-direction: column; gap: var(--s-5); flex: 1; border: none; padding: 0; margin: 0; min-width: 0; }
+.ob-step .display:focus { outline: none; }
+.ob-actions { margin-top: auto; padding-top: var(--s-4); display: flex; flex-direction: column; gap: var(--s-3); }
+.ob-actions--row { flex-direction: row; }
+.ob-actions--row .btn--primary { flex: 1; }
+/* long steps: keep Back / Continue pinned in thumb reach while the grid scrolls */
+.ob-actions--row {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: 0 calc(var(--s-5) * -1);
+  padding: var(--s-6) var(--s-5) calc(env(safe-area-inset-bottom) + var(--s-4));
+  background: linear-gradient(to bottom, transparent, #000 40%);
+}
+.picker.picker--grid {
+  grid-auto-flow: row;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-columns: auto;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+}
+.picker.picker--grid .tile-preview { height: 88px; }
+.field-error { font-size: 15px; color: var(--danger); }
+input[aria-invalid="true"] { border-color: var(--danger); }
+
+/* door: primary action sits low, in thumb reach, with its reason when disabled */
+.door-action { margin-top: auto; display: flex; flex-direction: column; gap: var(--s-3); }
+#btn-wait { margin-top: 0; }
 
 /* ---------- Stacks & forms ---------- */
 .stack { display: flex; flex-direction: column; gap: var(--s-5); }
@@ -880,3 +914,6 @@ input[type="time"] { width: auto; min-height: 44px; padding: 8px 12px; color-sch
 @media (prefers-reduced-transparency: reduce) {
   .tabbar, .toast { background: #161619; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* Without the tab bar (onboarding and the pause flow), drop its reserved space */
+.app:has(.tabbar[hidden]) { padding-bottom: calc(env(safe-area-inset-bottom) + var(--s-6)); }

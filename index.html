@@ -34,38 +34,63 @@
 
     <!-- 0. Onboarding -->
     <section class="screen" id="screen-onboarding" hidden>
-      <div class="hero-well">
-        <div class="pals pals--small" data-pals></div>
-      </div>
-      <div class="heading-group">
-        <p class="eyebrow">Welcome</p>
-        <h1 class="display">Hi. I'm the pause<br />before the scroll.</h1>
-      </div>
-      <form id="onboarding-form" class="stack">
-        <label class="field">
-          <span class="field-label">What should I call you?</span>
-          <input type="text" name="name" maxlength="24" autocomplete="given-name" placeholder="Your name" required />
-        </label>
-        <fieldset class="field">
-          <legend class="field-label">What are you trying to pause?</legend>
-          <div class="segmented" role="radiogroup">
-            <label><input type="radio" name="target" value="instagram" checked /><span>Instagram</span></label>
-            <label><input type="radio" name="target" value="series" /><span>A series</span></label>
+      <div class="ob-progress" aria-hidden="true"><span></span><span></span><span></span></div>
+      <form id="onboarding-form" class="ob-form" novalidate>
+        <!-- Step 1: who you are and what you're pausing -->
+        <div class="ob-step" data-step="1">
+          <div class="hero-well">
+            <div class="pals pals--small" data-pals></div>
+          </div>
+          <div class="heading-group">
+            <p class="eyebrow">Step 1 of 3</p>
+            <h1 class="display" tabindex="-1">Hi. I'm the pause<br />before the scroll.</h1>
+          </div>
+          <label class="field">
+            <span class="field-label">What should I call you?</span>
+            <input type="text" name="name" maxlength="24" autocomplete="given-name" placeholder="Your name" aria-describedby="name-error" />
+            <span class="field-error" id="name-error" role="alert" hidden>Add a name so I know what to call you.</span>
+          </label>
+          <fieldset class="field">
+            <legend class="field-label">What are you trying to pause?</legend>
+            <div class="segmented" role="radiogroup">
+              <label><input type="radio" name="target" value="instagram" checked /><span>Instagram</span></label>
+              <label><input type="radio" name="target" value="series" /><span>A series</span></label>
+            </div>
+          </fieldset>
+          <div class="ob-actions">
+            <button class="btn btn--primary" type="button" data-next>Continue</button>
+            <p class="fine-print fine-print--center">Everything stays on this device. No accounts, no tracking.</p>
+          </div>
+        </div>
+
+        <!-- Step 2: companions -->
+        <fieldset class="ob-step" data-step="2" aria-labelledby="ob-title-2" hidden>
+          <div class="heading-group">
+            <p class="eyebrow">Step 2 of 3</p>
+            <h1 class="display" id="ob-title-2" tabindex="-1">Pick your companions</h1>
+            <p class="lede">They wait with you at the door. You can change them any time.</p>
+          </div>
+          <div class="picker picker--grid" data-companion-picker></div>
+          <div class="ob-actions ob-actions--row">
+            <button class="btn btn--ghost btn--compact" type="button" data-back>Back</button>
+            <button class="btn btn--primary" type="button" data-next>Continue</button>
           </div>
         </fieldset>
-        <fieldset class="field">
-          <legend class="field-label">Pick your companions</legend>
-          <p class="field-hint">They wait with you at the door. Swipe for more.</p>
-          <div class="picker" data-companion-picker></div>
+
+        <!-- Step 3: reward -->
+        <fieldset class="ob-step" data-step="3" aria-labelledby="ob-title-3" hidden>
+          <div class="heading-group">
+            <p class="eyebrow">Step 3 of 3</p>
+            <h1 class="display" id="ob-title-3" tabindex="-1">What would you like to collect?</h1>
+            <p class="lede">Each time you choose something else, you earn one.</p>
+          </div>
+          <div class="picker picker--grid" data-reward-picker></div>
+          <div class="ob-actions ob-actions--row">
+            <button class="btn btn--ghost btn--compact" type="button" data-back>Back</button>
+            <button class="btn btn--primary" type="submit">Start</button>
+          </div>
         </fieldset>
-        <fieldset class="field">
-          <legend class="field-label">What would you like to collect?</legend>
-          <p class="field-hint">Each time you choose something else, you earn one.</p>
-          <div class="picker" data-reward-picker></div>
-        </fieldset>
-        <button class="btn btn--primary" type="submit">Let's begin</button>
       </form>
-      <p class="fine-print fine-print--center">Everything stays on this device. No accounts, no tracking.</p>
     </section>
 
     <!-- 1. The door: bunnies + reason picker -->
@@ -87,7 +112,10 @@
         <p class="lede" id="door-sub">What's pulling you in right now?</p>
       </div>
       <div class="chips" id="reason-chips" role="group" aria-label="Reasons"></div>
-      <button class="btn btn--primary" id="btn-wait" disabled>Wait a moment</button>
+      <div class="door-action">
+        <button class="btn btn--primary" id="btn-wait" disabled aria-describedby="wait-hint">Take a breath</button>
+        <p class="fine-print fine-print--center" id="wait-hint">Choose what's pulling you to continue</p>
+      </div>
     </section>
 
     <!-- 2. Breathing pause -->
@@ -132,7 +160,7 @@
       <div class="new-badges" id="new-badges"></div>
       <div class="stack stack--tight">
         <a class="btn btn--primary" id="outcome-primary" href="#"></a>
-        <button class="btn btn--ghost" data-go="garden" id="outcome-secondary">See my collection</button>
+        <button class="btn btn--ghost" data-go="garden" id="outcome-secondary">See my progress</button>
       </div>
     </section>
 
@@ -200,7 +228,7 @@
           <p class="fine-print">Web apps can only notify while Threshold is open or recently used, so reminders are best-effort. The native iOS version uses the system scheduler instead.</p>
         </fieldset>
 
-        <button class="btn btn--primary" type="submit">Save</button>
+        <p class="fine-print fine-print--center">Changes save automatically.</p>
       </form>
       <button class="btn btn--danger" id="btn-reset">Reset everything</button>
     </section>

@@ -265,6 +265,7 @@
 
   // ---------- Onboarding ----------
   function renderOnboarding() {
+    showStep(1);
     renderCompanionPicker($('#screen-onboarding [data-companion-picker]'), state.companion);
     renderRewardPicker($('#screen-onboarding [data-reward-picker]'), state.reward);
   }
@@ -277,6 +278,42 @@
       const outfitPicker = $('#settings-form [data-outfit-picker]');
       if (!$('#screen-settings').hidden) renderOutfitPicker(outfitPicker, state.companion, $('input[name="accessory"]:checked')?.value || state.accessory);
       $$('[data-reward-picker] .tile-blurb').forEach((b, i) => (b.textContent = withPals(Object.values(rewards)[i].blurb)));
+    }
+  });
+
+  // Onboarding is three short steps instead of one long form.
+  let obStep = 1;
+  function showStep(n) {
+    obStep = n;
+    $$('#onboarding-form .ob-step').forEach((s) => (s.hidden = Number(s.dataset.step) !== n));
+    $$('.ob-progress span').forEach((d, i) => d.classList.toggle('is-on', i < n));
+    $('#screen-onboarding').scrollTo?.(0, 0);
+    window.scrollTo(0, 0);
+    $(`#onboarding-form .ob-step[data-step="${n}"] .display`)?.focus({ preventScroll: true });
+  }
+  $('#onboarding-form').addEventListener('click', (e) => {
+    if (e.target.closest('[data-back]')) return showStep(obStep - 1);
+    if (!e.target.closest('[data-next]')) return;
+    if (obStep === 1) {
+      const input = $('#onboarding-form input[name="name"]');
+      const empty = !input.value.trim();
+      $('#name-error').hidden = !empty;
+      input.setAttribute('aria-invalid', String(empty));
+      if (empty) return input.focus();
+    }
+    showStep(obStep + 1);
+  });
+  $('#onboarding-form input[name="name"]').addEventListener('input', (e) => {
+    if (e.target.value.trim()) {
+      $('#name-error').hidden = true;
+      e.target.removeAttribute('aria-invalid');
+    }
+  });
+  $('#onboarding-form').addEventListener('keydown', (e) => {
+    // Enter in the name field moves on rather than submitting the whole form
+    if (e.key === 'Enter' && e.target.name === 'name') {
+      e.preventDefault();
+      $('#onboarding-form .ob-step[data-step="1"] [data-next]').click();
     }
   });
 
@@ -296,6 +333,7 @@
   function renderDoor() {
     session.reason = null;
     $('#btn-wait').disabled = true;
+    $('#wait-hint').hidden = false;
     $('#door-title').textContent = state.name ? `You're at the door, ${state.name}` : "You're at the door";
     $('#door-sub').textContent = `What's pulling you toward ${target().label} right now?`;
     $('#reason-chips').innerHTML = reasons
@@ -321,6 +359,7 @@
     if (!chip) return;
     $$('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
     session.reason = chip.dataset.reason;
+    $('#wait-hint').hidden = true;
     $('#btn-wait').disabled = false;
   });
 
@@ -763,33 +802,49 @@
       const d = Number(e.target.dataset.day);
       item.days = item.days.includes(d) ? item.days.filter((x) => x !== d) : [...item.days, d].sort();
       e.target.setAttribute('aria-pressed', String(item.days.includes(d)));
+      settingsChanged();
     } else if (e.target.closest('[data-remove]')) {
       state.reminders.items.splice(Number(row.dataset.i), 1);
       renderReminderList();
+      settingsChanged();
     }
   });
 
   $('#reminder-list').addEventListener('change', (e) => {
     const row = e.target.closest('.reminder');
     if (row && e.target.type === 'time') state.reminders.items[row.dataset.i].time = e.target.value;
+    settingsChanged();
   });
 
   $('#btn-add-reminder').addEventListener('click', () => {
     state.reminders.items.push({ time: '20:00', days: [0, 1, 2, 3, 4, 5, 6] });
     renderReminderList();
+    settingsChanged();
   });
 
-  $('#settings-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const f = e.target;
-    state.name = f.name.value.trim();
+  // Settings apply and save as you change them: no Save button to forget.
+  let saveTimer;
+  function settingsChanged(delay = 0) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(applySettings, delay);
+  }
+  $('#settings-form').addEventListener('submit', (e) => e.preventDefault());
+  $('#settings-form').addEventListener('change', (e) => {
+    settingsChanged();
+  });
+  $('#settings-form input[name="name"]').addEventListener('input', () => settingsChanged(600));
+
+  async function applySettings() {
+    const f = $('#settings-form');
+    state.name = f.name.value.trim() || state.name;
     state.target = $('input[name="target"]:checked', f).value;
     state.reward = $('input[name="reward"]:checked', f)?.value || state.reward;
     state.companion = $('input[name="companion"]:checked', f)?.value || state.companion;
     state.accessory = $('input[name="accessory"]:checked', f)?.value || state.accessory;
     renderPals();
+    const turnedOn = f.remindersOn.checked && !state.reminders.on;
     state.reminders.on = f.remindersOn.checked;
-    if (state.reminders.on && 'Notification' in window && Notification.permission === 'default') {
+    if (turnedOn && 'Notification' in window && Notification.permission === 'default') {
       try {
         await Notification.requestPermission();
       } catch {
@@ -799,7 +854,7 @@
     save();
     scheduleNextReminder();
     toast('Saved');
-  });
+  }
 
   // Two-tap reset: no browser dialogs (they're blocked in many embeds and feel harsh anyway).
   let resetArmed = null;
