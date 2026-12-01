@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/icons/icon-192.png" width="88" alt="Threshold app icon: a bunny standing in a cut-corner doorway that glows from cyan to magenta" />
+<img src="assets/icons/icon-192.png" width="88" alt="Threshold app icon: a bunny standing in a rounded doorway that glows from cyan to magenta" />
 
 # Threshold
 
@@ -9,7 +9,7 @@ Open Threshold instead of Instagram, name what's pulling you in, try something t
 
 [**Try the live demo →**](https://Vratzz.github.io/Threshold/) &nbsp;·&nbsp; [Case study](#case-study) &nbsp;·&nbsp; [Run it locally](#run-it-locally)
 
-<img src="docs/screenshots/hero.png" alt="Five Threshold screens styled like a game menu on deep navy: the door with a level hexagon, XP meter, daily quest diamonds and two companions on glowing pads; a fact and a tap game with an XP bonus; a level-up as a turtle drops into a spinning hex frame; the progress screen with gold badges; and settings with companion and outfit pickers" />
+<img src="docs/screenshots/hero.png" alt="Five Threshold screens styled like a soft game menu on deep navy: the door with a level badge, XP meter, daily quest dots and two companions on glowing pads; a fact and a tap game with an XP bonus; a level-up as a turtle drops into a spinning ring; the progress screen with gold badges; and settings with companion and outfit pickers" />
 
 </div>
 
@@ -94,7 +94,7 @@ Switching keeps everything you've earned. Each set gets its own themed bed on th
 
 <img src="docs/screenshots/08-companions-outfits.png" width="320" alt="Settings: swipeable companion tiles with Foxes selected, and outfit tiles showing a fox with nothing on and with a cosy scarf" />
 
-**A game HUD, built for a younger, tech-native audience.** Threshold is styled like a game menu so pausing feels like playing, not like being told off. Panels have cut corners drawn with thin frame lines instead of soft shadows. The level sits in a hexagon, XP fills a segmented meter, quest progress shows as diamonds, and faint scanlines run over the screen. Colour has jobs: cyan means "you can act here" (buttons, selection, focus), magenta means progress (XP and levels), and gold means achievement (quests and badges). The one loud moment is the reward: it drops into a spinning hex frame under a light beam, like loot in a game. Selected states never rely on colour alone: chips fill their diamond marker, tiles get a check, and focus shows as a ring drawn inside each shape (cut corners would clip an outside ring).
+**A game HUD, built for a younger, tech-native audience.** Threshold is styled like a game menu so pausing feels like playing, not like being told off. Panels are soft and rounded, drawn with thin glowing frame lines instead of heavy shadows. The level sits in a rounded badge, XP fills a segmented meter, quest progress shows as dots, and faint scanlines run over the screen. Colour has jobs: cyan means "you can act here" (buttons, selection, focus), magenta means progress (XP and levels), and gold means achievement (quests and badges). The one loud moment is the reward: it drops into a spinning ring under a light beam, like loot in a game. Selected states never rely on colour alone: chips fill their dot marker, tiles get a check, and focus shows as a ring drawn inside each shape (the frame would clip an outside ring).
 
 **Smooth vector art drawn in code.** Every companion, outfit and reward is SVG built in `src/art.js`, with soft gradients and a sticker-style outline. The companions share one chunky, rounded body, so every species can wear every outfit. It stays sharp at any size, adds no image weight, and a new animal is just a colour palette and a few shapes. Earlier versions used pixel art. Smooth shapes felt calmer and read better at small sizes.
 
@@ -187,7 +187,7 @@ threshold/
 | `--gold` | `#FFE14D` | Quests, badges, level-ups |
 | `--text` / `--muted` | `#EAF0FF` / `#8E9CCB` | Body and secondary text (6.7:1 or better) |
 
-Shape: every panel is a cut-corner polygon. The element's background is the frame line and a `::before` layer is the fill, so one `--c` (corner size), `--frame` and `--fill` per component restyle it.
+Shape: every panel is a rounded shape. The element's background is the frame line and a `::before` layer is the fill, so one `--c` (corner size), `--frame` and `--fill` per component restyle it. Chips and buttons are full pills.
 
 Type: **Chakra Petch** (angular, made for screens) for headings, numbers, buttons and HUD labels, and **Barlow** for body text, both from Google Fonts.
 
