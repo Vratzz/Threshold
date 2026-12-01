@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/icons/icon-192.png" width="88" alt="Threshold app icon: a pixel bunny in an amber doorway" />
+<img src="assets/icons/icon-192.png" width="88" alt="Threshold app icon: a pixel bunny in an electric-blue doorway on near-black" />
 
 # Threshold
 

@@ -1,6 +1,6 @@
 // Threshold service worker: caches the app shell so it opens instantly and works offline.
 // Bump CACHE when you change any shell file so returning users get the update.
-const CACHE = 'threshold-v3';
+const CACHE = 'threshold-v4';
 const SHELL = [
   './',
   'index.html',
@@ -12,6 +12,7 @@ const SHELL = [
   'assets/icons/favicon.svg',
   'assets/icons/icon-192.png',
   'assets/icons/icon-512.png',
+  'assets/icons/apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (e) => {
